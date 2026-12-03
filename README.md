@@ -27,36 +27,37 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import accuracy_score
 import matplotlib.pyplot as plt
 
-# Load the dataset
-data = pd.read_csv('heart.csv')
+# Load dataset
+data = pd.read_csv('diabetes_practice.csv')
 
 # Separate features and labels
-X = data.drop('target', axis=1)
-y = data['target']
+X = data.drop('Outcome', axis=1)
+y = data['Outcome']
 
-# Split the dataset
+# Split dataset
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, random_state=42
 )
 
-# Normalize the feature data
+# Normalize data
 scaler = StandardScaler()
 X_train = scaler.fit_transform(X_train)
 X_test = scaler.transform(X_test)
 
-# Create and train the MLP model
+# Create MLP model
 mlp = MLPClassifier(
     hidden_layer_sizes=(10,),
     max_iter=1000,
     random_state=42
 )
 
+# Train model
 mlp.fit(X_train, y_train)
 
 # Make predictions
 y_pred = mlp.predict(X_test)
 
-# Evaluate the model
+# Evaluate accuracy
 accuracy = accuracy_score(y_test, y_pred)
 print("Accuracy:", accuracy)
 
@@ -67,11 +68,11 @@ plt.ylabel("Loss")
 plt.title("Error Convergence")
 plt.show()
 
+
 ```
 
 <H3>Output:</H3>
-
-<img width="905" height="587" alt="image" src="https://github.com/user-attachments/assets/135d36d2-1d34-40ae-ab3b-a7784ba9c5b9" />
+<img width="1082" height="606" alt="image" src="https://github.com/user-attachments/assets/a2de2148-3b6f-47d9-8cca-c5c25a564a01" />
 
 
 <H3>Results:</H3>
